@@ -1,0 +1,31 @@
+flowchart TD
+  E1["E1 D3 and D6<br/>Steering Committee decision<br/>Fri 5 Feb 2027, ruling Fri 12 Feb"]
+  E11["E11 SPEC-KYC-07 v1.2<br/>fast lane specification<br/>Mon 1 Mar 2027, approved Thu 4 Mar"]
+  SWF["SWF-233<br/>business request<br/>Wed 28 Jul 2027"]
+  PR["PR #482 (E9)<br/>auto-close code<br/>Mon 2 Aug 2027"]
+  CHG["CHG-1127 (E10)<br/>threshold change<br/>Mon 16 Aug 2027"]
+  E2["Manifest v2.4 (E2)<br/>RC-MUM-2027-09<br/>Fri 3 Sep 2027"]
+  E3["VR-2027-031 (E3)<br/>MRM validation of v2.3<br/>Fri 27 Aug 2027"]
+  E4["QA-2027-14 (E4)<br/>QA test of v2.4<br/>Thu 2 Sep 2027"]
+  E5["SR-MUM-01 (E5)<br/>shadow run on v2.3<br/>Wed 25 Aug 2027"]
+  TR["Thomas Reid on leave (E17)<br/>Mon 23 Aug to Fri 10 Sep 2027"]
+  E8["CHG-1180 (E8)<br/>CAB change ticket<br/>Wed 1 Sep 2027, updated Fri 3 Sep"]
+
+  E1 -->|"intact: no closure by software"| E11
+  E11 -.->|"Break 1: asks to close files, no spec change"| SWF
+  SWF -.->|"Break 2: 48 h auto-close, one reviewer"| PR
+  E11 -.->|"Break 3: threshold 30 to 35, MRM not notified"| CHG
+  PR -->|"in the release"| E2
+  CHG -.->|"in the release"| E2
+  E2 -->|"Break 4: validated v2.3, shipped v2.4"| E3
+  E2 -->|"Break 4: QA used set TS-Q4, not TS-T1"| E4
+  E2 -->|"release candidate named in ticket"| E8
+  E3 -->|"Break 6: v2.3 report attached as MRM approval"| E8
+  E5 -->|"Break 5: v2.3 ready used for a v2.4 release"| E8
+  TR -->|"Break 7: Compliance deemed approved"| E8
+
+  classDef art fill:#F4EEF6,stroke:#4B1E4D,color:#222,stroke-width:1.5px
+  classDef side fill:#FFF8E1,stroke:#B8860B,color:#222,stroke-width:2px,stroke-dasharray:6 4
+  class E1,E11,PR,E2,E3,E4,E5,TR,E8 art
+  class SWF,CHG side
+  linkStyle 1,2,3,6,7,9,10,11 stroke:#d00000,stroke-width:3px,color:#d00000

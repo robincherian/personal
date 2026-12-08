@@ -1,0 +1,99 @@
+mindmap
+  root((Project Swiftline))
+    1 Programme management
+      1.1 Plan baseline
+        Work breakdown structure
+        Schedule and critical path
+        Release calendar around change freezes
+        Steering Committee plan pack
+      1.2 Budget and cost control
+        Cost estimate against USD 4.2m
+        Monthly cost report
+      1.3 Risk and issue management
+        Risk register
+        Issue log
+      1.4 Regulatory reporting for RC-1
+        Monthly progress report to the regulator from April
+        Backlog and turnaround tracker
+    2 Requirements and KYC rules
+      2.1 KYC-1 ruling and fast lane
+        Written KYC-1 ruling
+        Fast lane specification
+      2.2 Regional KYC rules
+        India rules
+        UK and EU rules
+        US rules
+      2.3 Success measures
+        Measurable objectives
+        Acceptance criteria
+    3 Platform and regional environments
+      3.1 Architecture
+        Three regional design under DR-2
+        Architecture document for 5 Feb
+      3.2 Mumbai environment
+        Hosting provisioned
+        Mumbai instance deployed
+      3.3 London environment
+        Hosting provisioned
+        London instance deployed
+      3.4 US environment
+        Hosting provisioned
+        US instance deployed
+    4 Verity agent
+      4.1 Document extraction
+        DocuSense API integration
+        Extraction of incorporation certificates and ownership declarations
+        Extraction of financial statements
+      4.2 Client screening
+        Sanctions screening
+        PEP screening
+        Screening data feed integration
+      4.3 KYC file drafting
+        KYC file draft
+        Risk rating proposal
+      4.4 Analyst workflow
+        Analyst review screen
+        Analyst approval step
+        Second analyst step for high risk clients
+    5 Vendors and data licences
+      5.1 DocuSense
+        Contract signed
+        Third party risk onboarding under TPRM-4
+      5.2 Sanctions and PEP data licence
+        Licence renewal before 31 Jul
+      5.3 LLM usage
+        Enterprise agreement capacity
+    6 Evaluation validation and approvals
+      6.1 Model evaluation
+        Evaluation on the final model
+        Evaluation report
+      6.2 MRM validation
+        Complete model package
+        Mumbai validation
+        London addendum
+        New York addendum
+      6.3 Security assessment
+        DocuSense assessment
+        Verity assessment
+      6.4 Data protection approvals
+        India data approval
+        UK and EU data approval
+        US data approval
+    7 Rollout
+      7.1 Mumbai pilot
+        Pilot with 50 Mumbai clients
+      7.2 Mumbai go-live
+        Production release
+        Go-live approval
+      7.3 London go-live
+        Production release
+        Go-live approval
+      7.4 New York go-live
+        Production release
+        Go-live approval
+      7.5 Analyst training
+        Training plan
+        Training delivered in Mumbai London and New York
+      7.6 Backlog clearance
+        Temporary analysts onboarded
+        Backlog of 3200 cleared
