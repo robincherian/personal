@@ -1,0 +1,161 @@
+"""W6 C3b: Monte Carlo of Swiftline go-live dates (January 2027 view; Parts A and B only).
+10,000 runs, triangular durations from the Estimates sheet of W6_C2_wbs_corrected.xlsx. Start Mon 1 Feb 2027 = day 0."""
+import numpy as np, openpyxl, json, sys
+from datetime import date, timedelta
+rng=np.random.default_rng(20270201)
+N=10000
+START=date(2027,2,1)
+D=lambda y,m,d:(date(y,m,d)-START).days
+def dt(x): return START+timedelta(days=int(x))
+fmt=lambda x: dt(x).strftime('%a %d %b %Y')
+
+# ---------- durations (weeks -> days) ----------
+ws=openpyxl.load_workbook('/mnt/user-data/outputs/W6_C2_wbs_corrected.xlsx',data_only=True)['Estimates']
+EST={}
+for r in ws.iter_rows(min_row=2,max_row=95,values_only=True):
+    if r[0]: EST[r[0]]=(float(r[2]),float(r[3]),float(r[4]))
+def tri(o,m,p,n=N):
+    if p-o<1e-9: return np.full(n,o*7.0)
+    return rng.triangular(o,m,p,n)*7.0
+def draw(): return {k:tri(*v) for k,v in EST.items()}
+def run(pilot_gate=False,ny_oct_rule=True,licence=True,seed=None):
+    global rng
+    if seed is not None: rng=np.random.default_rng(seed)
+    d=draw(); z=np.zeros(N)
+    mx=np.maximum
+    # --- shared early work
+    T_ruling=z+d['2.1.1']; T_spec=T_ruling+d['2.1.2']
+    T_arch=z+d['3.1.1']; T_design=T_arch+d['3.1.2']
+    T_contract=z+d['5.1.1']; T_sub=T_contract+d['5.1.2']; T_tprm=T_sub+d['5.1.3']
+    sec_docu=T_sub+d['6.3.1']
+    # --- Mumbai environment
+    T_host_m=T_arch+d['3.2.1']; T_inst_m=mx(T_host_m,T_design)+d['3.2.2']
+    # --- build
+    T_api=T_arch+d['4.1.1']                       # sandbox integration, no client data (ASSUMPTION 9)
+    ext_start=mx(T_api,T_spec); T_ext=ext_start+mx(d['4.1.2'],d['4.1.3'])
+    T_feed=T_spec+d['4.2.3']; T_screen=T_feed+mx(d['4.2.1'],d['4.2.2'])
+    T_draft=mx(T_api,T_feed)+mx(d['4.3.1'],d['4.3.2'])   # drafting is built against the interfaces, in parallel
+    T_analyst=T_spec+d['4.4.1']+mx(d['4.4.2'],d['4.4.3'])
+    T_build=np.max([T_ext,T_screen,T_draft,T_analyst],axis=0)
+    # --- evaluation, package, MRM
+    T_freeze=T_build+d['6.1.1']
+    T_dataplan=T_spec+d['6.1.2']
+    T_eval=mx(mx(T_freeze,T_dataplan),T_inst_m)+d['6.1.3']
+    T_report=T_eval+d['6.1.4']; T_pkg=T_report+d['6.2.1']
+    MRM_START_MIN=D(2027,4,19)
+    start_m=mx(z+MRM_START_MIN,T_pkg); val_m=start_m+d['6.2.2']
+    # --- other Mumbai gates
+    sec_verity=T_build+d['6.3.2']
+    dpo_in=mx(T_design,T_inst_m)+d['6.4.1']
+    shadow=mx(mx(T_build,T_tprm),T_inst_m)+d['7.1.1']
+    test_m=mx(T_build,T_inst_m)+d['4.7.1']
+    train_plan=T_spec+d['7.5.1']; train_m=mx(train_plan,T_build)+d['7.5.2']
+    GL=[val_m,T_tprm,sec_docu,sec_verity,dpo_in,shadow,test_m,train_m,T_inst_m]
+    GN=['MRM validation','TPRM-4 onboarding','DocuSense security','Verity security','India DPO approval','Shadow run','Release testing','Training','Mumbai instance']
+    gate_m=np.max(GL,axis=0)
+    bind=np.argmax(np.array(GL),axis=0)
+    if pilot_gate: gate_m=mx(gate_m,mx(val_m,T_tprm))+d['7.1.2']
+    ready_m=gate_m+mx(d['7.2.1'],d['7.2.2'])
+    # --- London
+    T_host_l=T_arch+d['3.3.1']; T_inst_l=mx(T_host_l,T_design)+d['3.3.2']
+    rules_l=z+d['2.2.2']
+    cfg_l=mx(mx(T_build,rules_l),T_inst_l)+d['4.5.1']
+    test_l=mx(cfg_l,z+D(2027,6,1))+d['4.7.2']
+    dpo_uk=mx(T_design,T_inst_l)+d['6.4.2']
+    train_l=mx(train_plan,T_build)+d['7.5.3']
+    start_l=mx(val_m,cfg_l); add_l=start_l+d['6.2.3']
+    gate_l=np.max([add_l,T_tprm,sec_docu,sec_verity,dpo_uk,test_l,train_l,T_inst_l],axis=0)
+    ready_l=gate_l+mx(d['7.3.1'],d['7.3.2'])
+    # --- New York
+    T_host_n=T_arch+d['3.4.1']; inst_n=mx(mx(T_host_n,T_design),z+D(2027,5,1))+d['3.4.2']
+    rules_n=z+d['2.2.3']
+    cfg_n=np.max([T_build,rules_n,inst_n,z+D(2027,5,1)],axis=0)+d['4.5.2']
+    test_n=cfg_n+d['4.7.3']
+    dpo_us=mx(T_design,inst_n)+d['6.4.3']
+    train_n=mx(train_plan,T_build)+d['7.5.4']
+    start_n=mx(add_l,cfg_n); add_n=start_n+d['6.2.4']
+    gate_n=np.max([add_n,T_tprm,sec_docu,sec_verity,dpo_us,test_n,train_n,inst_n],axis=0)
+    ready_n=gate_n+mx(d['7.4.1'],d['7.4.2'])
+    # --- licence
+    lic_done=z+D(2027,6,18)+d['5.2.2']
+    # --- calendars
+    def allowed(hol, ny=False):
+        out=[]
+        for k in range(0,1100):
+            x=dt(k)
+            if x.weekday()>=5: continue
+            if x in hol: continue
+            fr=[(date(2027,3,25),date(2027,3,31)),(date(2027,6,24),date(2027,6,30)),(date(2027,9,24),date(2027,9,30)),(date(2027,12,15),date(2028,1,5))]
+            if any(a<=x<=b for a,b in fr): continue
+            if ny and x.month==9 and x.year==2027: continue
+            if ny and ny_oct_rule and x<date(2027,10,1): continue
+            out.append(k)
+        return np.array(out)
+    def rng_days(a,b): return {a+timedelta(days=i) for i in range((b-a).days+1)}
+    hol_in=rng_days(date(2027,8,15),date(2027,8,15))|rng_days(date(2027,10,2),date(2027,10,2))|rng_days(date(2027,10,29),date(2027,11,2))
+    hol_uk={date(2027,5,3),date(2027,5,31),date(2027,8,30)}
+    hol_us={date(2027,5,31),date(2027,7,5),date(2027,9,6)}
+    al={'M':allowed(hol_in),'L':allowed(hol_uk),'N':allowed(hol_us,ny=True)}
+    def golive(x,key):
+        a=al[key]; idx=np.ceil(x).astype(int)
+        pos=np.searchsorted(a,idx); res=a[pos].astype(float)
+        if licence:   # any go-live after 31 Jul needs the renewed licence
+            lic=lic_done
+            need=(res>D(2027,7,31))&(res<lic)
+            if need.any():
+                x2=np.where(need,lic,x); idx=np.ceil(x2).astype(int); pos=np.searchsorted(a,idx); res=a[pos].astype(float)
+        return res
+    gm,gl,gn=golive(ready_m,'M'),golive(ready_l,'L'),golive(ready_n,'N')
+    ex={'d':d,'ready':{'M':ready_m,'L':ready_l,'N':ready_n},'mrm_start_m':start_m,'val_m':val_m,'T_tprm':T_tprm,'lic_done':lic_done,'gates_m':gate_m,'bind_m':bind,'GN':GN,'allowed':al}
+    return gm,gl,gn,ex
+gm,gl,gn,ex=run(seed=20270201)
+P=lambda a,q: float(np.percentile(a,q))
+res={}
+for nm,a in (('Mumbai',gm),('London',gl),('New York',gn)):
+    res[nm]={'P50':fmt(P(a,50)),'P80':fmt(P(a,80)),'P50d':P(a,50),'P80d':P(a,80),'min':fmt(a.min()),'max':fmt(a.max())}
+brief={'Mumbai':D(2027,6,1),'London':D(2027,8,1),'New York':D(2027,9,1)}
+res['p_brief']={k:float((a<=brief[k]).mean()) for k,a in (('Mumbai',gm),('London',gl),('New York',gn))}
+res['p_ready_by_brief']={k:float((ex['ready'][c]<=brief[k]).mean()) for k,c in (('Mumbai','M'),('London','L'),('New York','N'))}
+res['p_all30sep']=float(((gm<=D(2027,9,30))&(gl<=D(2027,9,30))&(gn<=D(2027,9,30))).mean())
+res['p_each30sep']={k:float((a<=D(2027,9,30)).mean()) for k,a in (('Mumbai',gm),('London',gl),('New York',gn))}
+# self-checks
+d=ex['d']
+checks={
+ 'MRM start never before Mon 19 Apr': bool(ex['mrm_start_m'].min()>=D(2027,4,19)),
+ 'MRM validation never below 8 weeks': bool(d['6.2.2'].min()>=8*7-1e-9),
+ 'TPRM-4 onboarding never below 10 weeks': bool(d['5.1.3'].min()>=10*7-1e-9),
+ 'London addendum never below 3 weeks':bool(d['6.2.3'].min()>=3*7-1e-9),
+ 'licence renewal never below 6 weeks':bool(d['5.2.2'].min()>=6*7-1e-9),
+ 'no Mumbai go-live in a freeze': bool(not any(date(2027,6,24)<=dt(x)<=date(2027,6,30) or date(2027,9,24)<=dt(x)<=date(2027,9,30) for x in np.unique(gm))),
+ 'no New York go-live in September': bool(not any(dt(x).month==9 and dt(x).year==2027 for x in np.unique(gn))),
+ 'no go-live on a weekend': bool(all(dt(x).weekday()<5 for x in np.concatenate([np.unique(gm),np.unique(gl),np.unique(gn)]))),
+}
+res['checks']=checks
+# sensitivity (Spearman rank correlation of each package duration with go-live date)
+def ranks(a): return np.argsort(np.argsort(a)).astype(float)
+def spearman(x,y):
+    rx,ry=ranks(x),ranks(y); rx-=rx.mean(); ry-=ry.mean()
+    den=np.sqrt((rx**2).sum()*(ry**2).sum()); return float((rx*ry).sum()/den) if den>0 else 0.0
+names={}
+for r in openpyxl.load_workbook('/mnt/user-data/outputs/W6_C2_wbs_corrected.xlsx',data_only=True)['Estimates'].iter_rows(min_row=2,max_row=95,values_only=True):
+    if r[0]: names[r[0]]=r[1]
+drv={}
+for nm,a in (('Mumbai',gm),('London',gl),('New York (ready date)',ex['ready']['N'])):
+    cs=sorted(((abs(spearman(d[k],a)),spearman(d[k],a),k) for k in d if d[k].std()>0),reverse=True)[:5]
+    drv[nm]=[(k,names[k],round(c,2)) for _,c,k in cs]
+res['drivers']=drv
+# overall: largest correlation with the latest of the three ready dates
+allr=np.maximum.reduce([ex['ready']['M'],ex['ready']['L'],ex['ready']['N']])
+cs=sorted(((abs(spearman(d[k],allr)),spearman(d[k],allr),k) for k in d if d[k].std()>0),reverse=True)[:5]
+res['drivers']['Latest of three ready dates']=[(k,names[k],round(c,2)) for _,c,k in cs]
+# sensitivities
+g2=run(pilot_gate=True,seed=1)[0]
+res['sens_pilot_gate_M']={'P50':fmt(P(g2,50)),'P80':fmt(P(g2,80))}
+g3=run(ny_oct_rule=False,seed=2)
+res['sens_ny_sep_only']={'P50':fmt(P(g3[2],50)),'P80':fmt(P(g3[2],80)),'p_all30sep':float(((g3[0]<=D(2027,9,30))&(g3[1]<=D(2027,9,30))&(g3[2]<=D(2027,9,30))).mean()),'p_ny_by_1sep':float((g3[2]<=D(2027,9,1)).mean())}
+g4=run(licence=False,seed=3); res['sens_no_licence_gate']={'London P50':fmt(P(g4[1],50)),'London P80':fmt(P(g4[1],80))}
+res['gate_share']={n:float((ex['bind_m']==i).mean()) for i,n in enumerate(ex['GN'])}
+json.dump(res,open('c3b_results.json','w'),indent=1,default=str)
+np.savez('c3b_samples.npz',gm=gm,gl=gl,gn=gn,ready_m=ex['ready']['M'],ready_l=ex['ready']['L'],ready_n=ex['ready']['N'])
+print(json.dumps({k:v for k,v in res.items() if k not in ('drivers',)},indent=1,default=str))
+for k,v in res['drivers'].items(): print(k,v)
