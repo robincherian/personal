@@ -1,0 +1,75 @@
+W6 C26 · Defence role-play transcript (unedited)
+Setting: Go/No-Go panel, Thu 9 Sep 2027. Panel played by the AI: Eleanor Vance, the Chief Risk Officer (title only; the pack gives no name) and Priya Natarajan. Candidate: AI TPM (typed own answers).
+Recorded in the same chat as the rest of the capstone work. Lines are saved exactly as typed and as asked.
+------------------------------------------------------------------------
+
+Q1 (Eleanor Vance): I told the supervisors Mumbai goes live in September, and I would rather not reopen that. You are asking me to move it. In a few sentences: why shouldn't we go on the 13th?
+
+AI TPM: We should pause, fix and re-gate. The earliest credible date is Monday 18 October, and it only holds if the eleven exit criteria in the Release Decision Record close. Four things stop the 13th on the evidence: PEP recall of 93.1% against the 98% condition (E3), auto-close in PR #482 that breaks KYC-1 (E9, E1 D3), 37 UK-entity files processed in Mumbai (E5 App B), and a CHG-1180 approval that is deemed rather than given (E8).
+
+Press (Eleanor Vance): Your decision on a page says a target of Monday 4 October and an outer date of Monday 8 November. Now you tell me 18 October is the earliest credible date. Which date am I taking to the supervisors, and what would move it?
+
+AI TPM: I'd tell the supervisors the gate found controls not met, the date moves to 18 October, analysts approve every decision, and Compliance will check the August statement before the September monthly report.
+
+Q2 (Chief Risk Officer): Rajat Menon's shadow run shows 96.4% Agent Success Rate and handling time down from 4.1 to 2.3 hours, and he says Verity is ready. Both are green on the dashboard. Which of those numbers do you not trust, and what do you trust instead?
+
+AI TPM: What it left out was whether the draft was right. PEP misses and jurisdiction. The math indicates 41 files had no complete draft.
+
+Press (Chief Risk Officer): You have told me what the success rate leaves out. You have not told me what you trust instead, and you said nothing about the handling time. Which number would you put in front of the regulator, and is the 2.3 hours one you would stand behind?
+
+AI TPM: shadow-run result is real and I will say so (E5: 4.1 h to 2.3 h)
+
+Q3 (Priya Natarajan): Thomas Reid's out-of-office named me for urgent matters, and I see nothing sent to me before Compliance was marked as approved on CHG-1180. The August report that the Compliance office sent says analysts will approve all onboarding decisions. What exactly do you need me to do about the regulator, and what are you asking me to put my name to?
+
+AI TPM: the 3 September 'deemed approved' went through during Thomas's leave. My proposal is an absence rule: silence is never approval, the named delegate must acknowledge in writing, and any item without acknowledgement goes to Eleanor as open.
+
+Press (Priya Natarajan): That is a rule for the next absence. It does not answer me. What do I tell the regulator about the August statement, by when, and what am I being asked to sign today?
+
+AI TPM: Do not tell the regulator anything that implies auto-approval;
+the August report says analysts approve everything, and that must stay true.
+
+Q4 (Eleanor Vance): Let me make this easier for both of us. We go on the 13th with conditions: the threshold goes back to 30, FL-AC is switched off, Ines and Thomas sign afterwards, and we review at the end of the month. Vikrant says it is a two-day config change. Why is that not a yes?
+
+AI TPM: The conditions are not paperwork. Two of them are blocking: PEP recall on TS-T1 must reach 98% (MRM condition C3), and the auto-close code must come out, not be switched off (D3). Going live with them open means we make client decisions on unscreened transliterated PEP names and on files closed without an analyst. Neither can be undone.
+
+Press (Eleanor Vance): You have not answered the part about Ines and Thomas signing afterwards. Why can they not sign after we go live? And does Vikrant's two days fix what you just listed?
+
+AI TPM: Ines still needs an evaluation of PT-19 on TS-T1 by Mon 13 Sep
+
+Q5 (Chief Risk Officer): Your target date needs three things: Ines starting a focused addendum on Monday, Li Wei's reassessment, and the DPO's sub-processor assessment, both finished by 1 October. The pack gives no duration for either assessment. How confident are you in the date, and what do you tell me if one of Ines's conditions is missing on Monday morning?
+
+AI TPM: I can only commit to Oct 18, even that as a moderate confidence estimate. 
+
+* Why not 1 October: it needs Li Wei's reassessment and the DPO assessment both done in about two weeks. The pack gives no duration for either, and nothing supports two weeks.
+* Why 18 October: it uses Li Wei's own "four weeks or so" and a 4–14 October DPO window. Both are my estimates, and I didn't derive the date from the simulation, so it has no probability.
+* If one of Ines's conditions is missing Monday: the addendum doesn't start. It starts the day the last condition is met and runs ten business days. If PT-19 is under 98%, the normal three-to-six-week addendum applies, which pushes the date to late October or November.
+
+Q6 (Priya Natarajan): Your Resolution Log shows four items agreed with a condition and thirteen open. On the call you said, "Fine, Priya's fine. I'll put it in the record." Nobody asked me. Which of those agreements can I actually rely on, and what do you do about the thirteen that are open?
+
+AI TPM: I will go back to Thomas, Rajat and Ines and have a follow up meeting to close the outstanding items
+
+Press (Priya Natarajan): A follow-up meeting is not an owner or a date. Which of the four can I rely on today, and what exactly are you asking me: to be Thomas Reid's delegate, yes or no, and by when do you need my answer?
+
+AI TPM: I am asking you to be Thomas' delegate and I need the answer in 2 days
+
+Q7 (Chief Risk Officer): You list 23 findings and eight hard pauses. If Eleanor tells you she can accept some risk, which findings would you let her accept, and which one would you not move on whatever the pressure? Use the Type 1 and Type 2 test in your answer.
+
+AI TPM: F1, F3, F5, F6, F7, F8, F9, F11, I would not let her accept as they are type 1 causing material irreversible damage. The others I would be willing for her to accept
+
+Press (Chief Risk Officer): I asked for the one you would not move on, and you gave me eight. Your own register also has F2 and F13 as hard pauses, and they are not on your list. Are you telling me Eleanor can accept a threshold of 35 and a drift monitor with no owner? Which single finding is your line?
+
+AI TPM: F1 would the single finding
+
+Q8 (Eleanor Vance): Last one. RC-1 is 30 September and the regulator expects 95% within 15 business days. Mumbai is at 93%, the surge ends on the same day, and you are asking me to move the go-live. What do I tell the regulator about RC-1, and what exactly do you want me to approve or pay for?
+
+AI TPM: Tell the regulator RC-1 is at risk, and say so now. Do not promise 95% by 30 September.
+Approve:
+
+1. Mumbai go-live on Monday 18 October, Verity in the propose tier.
+2. A contingency figure, since none is approved and the forecast is USD 4.05m against USD 4.2m.
+3. Compliance's correction of the August statement before the next monthly report.
+
+Do not pre-approve the surge beyond 30 September. If it's needed, it's a separate decision, about USD 0.18m a month.
+Cost of delay: about USD 0.14m a month. The 18 October date is my estimate, so plan for 15 November if you need certainty.
+
+Panel session ended.

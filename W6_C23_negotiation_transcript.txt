@@ -1,0 +1,62 @@
+W6 C23 · Negotiation role-play transcript (unedited)
+Call: Wed 8 September 2027, the day before the Go/No-Go. Peers played by the AI: Rajat Menon, Dr. Ines Moreau, Thomas Reid. Candidate: AI TPM (typed own turns).
+Recorded in the same chat as the rest of the capstone work. Lines are saved exactly as typed and as answered.
+------------------------------------------------------------------------
+
+AI (role-play engine): Ready: Rajat Menon, Dr. Ines Moreau and Thomas Reid are on the call, Wed 8 Sep 2027; go ahead with your opening line.
+
+AI TPM: Thank you all for making time before Thursday. The decision on Thursday is whether we keep 13 September for Mumbai. I'd like to hear what each of you needs to be able to say yes, starting with what you think is wrong today.
+
+Rajat Menon: Thanks for setting this up. Let me be direct: I don't think anything is wrong with Verity. We ran the shadow run on 1,140 real files from 12 July to 20 August and handling time went from 4.1 hours to 2.3. What I need to say yes is simply to keep 13 September, because auto-close is an SLA rule, not an AI decision, and it's what protects our turnaround in front of the regulator.
+
+AI TPM: Rajat, what happens to a fast-lane file on a Saturday if nobody picks it up?
+
+Rajat Menon: It sits. Nobody is on the fast-lane queue at weekends, so a file that lands on Friday evening is already two days old by Monday morning, and we start the week digging out of that pile. Mumbai alone was at 93% in August against the 95% target, and the weekend ageing is where we lose the files that tip us under. That's exactly what SWF-233 was about.
+
+AI TPM: If the weekend problem is the real issue, what would solve it without anyone closing a file?
+
+Rajat Menon: Honestly, people. If someone owned the fast-lane queue on Saturday and Sunday, I wouldn't be asking for auto-close at all. I have 12 surge analysts in Mumbai who aren't using Verity and they could cover a weekend rota, but they're only funded to 30 September, so I'd want that rota to be real and signed off, not a promise. And the 24-hour escalation in the spec only works if the team lead it goes to is actually at their desk on a Sunday.
+
+AI TPM: Thomas, what is your opinion?
+
+Thomas Reid: I'm on leave and taking this from my phone, so I'll keep it short. KYC-1 is absolute: auto-close is automatic approval under another name, whatever we call the 48 hours. And I never approved CHG-1180. I only found out Compliance had been recorded as approved when I saw the ticket, so I can't support 13 September on this record.
+
+AI TPM: Agreed, Thomas. I'll ask Aditya to correct the CHG-1180 record today. What would you need to see in writing to accept a fast lane?
+
+Thomas Reid: Correcting the record is the minimum, and it has to say plainly that Compliance never signed. For a fast lane I need three things in writing: the specification stays as approved, with an analyst deciding every file; FL-AC is removed from the code, not just switched off, and the engineering lead confirms it; and the August statement to the regulator, that analysts approve all onboarding decisions, stays literally true. I also want a short lessons-learned on how an approval got "deemed" while I was away.
+
+AI TPM: Should the threshold be set to 30 and shall I also list Priya Natarajan as the named delegate for while you are away?
+
+Thomas Reid: On the threshold, 30 is what the specification says and what was validated, so yes from my side, but Ines should confirm it matches what MRM validated. On Priya, I'd be content with her as my named delegate, in writing, for the next time I'm away. But she isn't on this call and hasn't been asked, so I can't speak for her; someone has to ask her, and the ticket has to show exactly which approvals she gave.
+
+AI TPM: Fine, Priya's fine. I'll put it in the record.
+
+Dr. Ines Moreau: Since my name has come up, let me say where I stand. Thirty is the threshold I validated, but it is the smaller problem: v2.4 is not what I validated, and C3 is a pre-production condition. Measured on v2.3, TS-T1 gave 93.1% against the 98% I require, and I only saw that the manifest said v2.4 on Monday. Threshold and routing changes are material under MRP-3, so I can't sign this as it stands.
+
+AI TPM: Ines, what would have to be true for your team to start something on Monday 13 September?
+
+Dr. Ines Moreau: That is the right question. My team starts the London addendum this month and is stretched, so I can't offer open-ended time. But I can run a focused addendum on v2.4 in 10 business days, starting Monday 13 September, if three things are true by then: the threshold is back to 30; FL-AC is removed, not just switched off; and your team gives me an evaluation of PT-19 on TS-T1 by Monday, for which I will share TS-T1 under controlled access. Without all three, it is the normal three to six weeks.
+
+AI TPM: Ten business days from the 13th lands on Friday the 24th. If PT-19 on TS-T1 comes back at 98% or above, can we agree the focused addendum starts that Monday?
+
+Dr. Ines Moreau: Not on that alone. The 98% on TS-T1 is only one of my three conditions. The threshold has to be back at 30 and FL-AC removed from the code by Monday as well, otherwise I am validating a different model and it is the normal three to six weeks. The evaluation also has to be on the final model, not a draft. If all three are in my hands on Monday, I can start that day and I will confirm it in writing; I am promising ten business days of work, not a signature on the 24th.
+
+AI TPM: That works for me. We'll look at the London addendum timing after the 24th.
+
+Rajat Menon: Hold on, I need to say something. If FL-AC comes out and the addendum runs to the 24th, the Q3 freeze starts that same day and Mumbai doesn't go live in September at all. Is that what we're agreeing? Because the weekend problem is still there with no auto-close, and I'm not signing up to pulling FL-AC unless something real replaces it. Nobody has told me what I get for my weekends.
+
+AI TPM: Weekend cover comes from the surge rota. The first go-live I can defend is the 18th of October.
+
+Rajat Menon: The rota I can work with in principle, because those 12 surge analysts are mine and they could do it. But you have just handed me two problems. They are only funded to 30 September, so who pays for weekend cover on 18 October, and who signs that rota? And the 18th is London's go-live date, so you are asking me to land on top of London. I'm not agreeing to a date until I know the rota is funded and who is deciding.
+
+AI TPM: Rajat, I will discuss the gap funding with Eleanor and get it approved. So, Let me read back what we have. Threshold 30 and FL-AC removed by Monday 13th. Ines's focused addendum if PT-19 is at 98% on TS-T1. Weekend rota with named people, approved by Thomas. Priya as named delegate. CHG-1180 corrected. Can each of you confirm in writing by noon tomorrow, in your own words?
+
+Rajat Menon: I appreciate the read-back, but I can't confirm a funding promise. Eleanor isn't on this call, so until she says yes there is no funded rota to confirm. I also don't see why Thomas approves my staffing; it is my team. What I can put in writing by noon tomorrow, in my own words, is this: if FL-AC comes out, I will name the weekend rota people from the surge analysts, provided Eleanor funds it past 30 September.
+
+AI TPM: Rajat, can you name the twelve analysts and the two weekend leads before Thursday?
+
+Rajat Menon: The twelve are my surge analysts, so yes, I can send you the list. The two weekend leads I would propose, but I won't write them down as committed until they have said yes, and that depends on the funding past 30 September. I can have the twelve names and my two proposed leads with you by 18:00 Mumbai time today. Treat it as a proposal, not as a signed rota.
+
+AI TPM: END MEETING
+
+Meeting ended.
